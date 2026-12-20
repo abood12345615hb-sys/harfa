@@ -38,6 +38,13 @@ android {
         versionName = flutter.versionName
     }
 
+    // ضغط مكتبات .so داخل ملف APK لتصغير حجم التحميل (مناسب للتوزيع المباشر خارج المتجر)
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     signingConfigs {
         create("release") {
             if (keystoreProperties.isNotEmpty()) {
